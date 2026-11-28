@@ -1,12 +1,33 @@
+
 {
   "name": "impact_project",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "description": "Responsive Impact UI component built with HTML5, SCSS, CSS Grid and vanilla JavaScript.",
+  "keywords": [
+    "impact",
+    "web-component",
+    "frontend",
+    "html5",
+    "css",
+    "css-grid",
+    "sass",
+    "scss",
+    "javascript",
+    "responsive-design",
+    "responsive-layout",
+    "node.js",
+    "npm",
+    "dart-sass",
+    "ui-component"
+  ],
+  "author": "Abel Santos",
+  "license": "MIT",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "sass:build": "sass src/scss/main.scss dist/css/main.css",
+    "sass:watch": "sass --watch src/scss/main.scss:dist/css/main.css"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
 }
