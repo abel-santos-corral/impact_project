@@ -1,3 +1,4 @@
+
 // Page layout and responsive grid styles.
 
 @use 'variables' as *;
@@ -7,13 +8,13 @@
 }
 
 body {
-    margin: 0;
-    background: $color-background;
-    color: $color-text;
-    font-family: $font-family-base;
-    font-size: $font-size-base;
-    font-weight: $font-weight-normal;
-    line-height: 1.5;
+  margin: 0;
+  background: $color-background;
+  color: $color-text;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
 }
 
 button {
@@ -27,14 +28,14 @@ button {
 }
 
 .page-header {
-    padding-block: $spacing-lg;
-    color: $color-text;
-    text-align: center;
+  padding-block: $spacing-lg;
+  color: $color-text;
+  text-align: center;
 }
-  
+
 .page-header h1 {
-    font-size: $font-size-heading;
-    font-weight: $font-weight-bold;
+  font-size: $font-size-heading;
+  font-weight: $font-weight-bold;
 }
 
 .page-main {
@@ -50,6 +51,14 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: $spacing-md;
+  align-items: stretch;
+}
+
+.impact-main-column {
+  display: grid;
+  grid-template-rows: minmax(220px, 0.7fr) minmax(300px, 1.3fr);
+  gap: $spacing-md;
+  min-width: 0;
 }
 
 .grid-panel,
@@ -62,17 +71,25 @@ button {
   box-shadow: $shadow-card;
 }
 
+.grid-panel h2,
+.impact-panel h2 {
+  margin-top: 0;
+  color: $color-text;
+  font-size: $font-size-heading;
+  font-weight: $font-weight-bold;
+}
+
 .grid-items {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: $spacing-sm;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .grid-panel--left .grid-items {
-    grid-template-columns: 1fr;
+  grid-template-columns: 1fr;
 }
 
 .grid-item {
@@ -83,6 +100,7 @@ button {
   border: 1px solid $color-border;
   border-radius: $border-radius;
   background: $color-primary-light;
+  color: $color-text;
   text-align: center;
 }
 
@@ -102,49 +120,54 @@ button {
   gap: $spacing-sm;
 }
 
+.grid-controls__group button {
+  padding: $spacing-xs $spacing-sm;
+  border: 1px solid $color-primary;
+  border-radius: $border-radius;
+  background: $color-primary;
+  color: $color-white;
+  cursor: pointer;
+}
+
+.grid-controls__group button:hover {
+  background: $color-impact-dark;
+}
+
+.grid-controls__group button:focus-visible {
+  outline: 3px solid $color-impact;
+  outline-offset: 3px;
+}
+
 .visually-hidden {
   position: absolute;
   overflow: hidden;
   width: 1px;
   height: 1px;
-  white-space: nowrap;
   clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (min-width: $breakpoint-tablet) {
-    .impact-layout {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        'left'
-        'impact'
-        'right';
-    }
-  
-    .grid-panel--left {
-      grid-area: left;
-    }
-  
-    .impact-panel {
-      grid-area: impact;
-    }
-  
-    .grid-panel--right {
-      grid-area: right;
-    }
-  
-    .grid-items {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .grid-panel--right .grid-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: $breakpoint-desktop) {
   .impact-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr) minmax(0, 1fr);
-    grid-template-areas: 'left impact right';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     gap: $spacing-lg;
   }
 
-  .grid-items {
+  .grid-panel--left {
+    grid-row: 1;
+  }
+
+  .impact-main-column {
+    grid-row: 1;
+  }
+
+  .grid-panel--right .grid-items {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

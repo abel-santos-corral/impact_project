@@ -21,11 +21,12 @@
 
     <main class="page-main">
       <section class="impact-demo" aria-label="Impact demonstration">
-
         <div class="impact-layout">
-
-          <!-- Left grid -->
-          <section class="grid-panel grid-panel--left" aria-labelledby="left-heading">
+          <!-- Left column -->
+          <section
+            class="grid-panel grid-panel--left"
+            aria-labelledby="left-heading"
+          >
             <h2 id="left-heading">Left Grid</h2>
 
             <ul class="grid-items" id="left-grid">
@@ -36,27 +37,33 @@
             </ul>
           </section>
 
-          <!-- Central Impact component -->
-          <section class="impact-panel" aria-labelledby="impact-heading">
-            <h2 id="impact-heading">Impact</h2>
+          <!-- Right column: Impact component and Right Grid -->
+          <div class="impact-main-column">
+            <section
+              class="impact-panel"
+              aria-labelledby="impact-heading"
+            >
+              <h2 id="impact-heading">Impact</h2>
 
-            <div class="impact-content">
-              <span class="impact-indicator" aria-hidden="true">↔</span>
-            </div>
-          </section>
+              <div class="impact-content">
+                <span class="impact-indicator" aria-hidden="true">↔</span>
+              </div>
+            </section>
 
-          <!-- Right grid -->
-          <section class="grid-panel grid-panel--right" aria-labelledby="right-heading">
-            <h2 id="right-heading">Right Grid</h2>
+            <section
+              class="grid-panel grid-panel--right"
+              aria-labelledby="right-heading"
+            >
+              <h2 id="right-heading">Right Grid</h2>
 
-            <ul class="grid-items" id="right-grid">
-              <li class="grid-item">Right 1</li>
-              <li class="grid-item">Right 2</li>
-              <li class="grid-item">Right 3</li>
-              <li class="grid-item">Right 4</li>
-            </ul>
-          </section>
-
+              <ul class="grid-items" id="right-grid">
+                <li class="grid-item">Right 1</li>
+                <li class="grid-item">Right 2</li>
+                <li class="grid-item">Right 3</li>
+                <li class="grid-item">Right 4</li>
+              </ul>
+            </section>
+          </div>
         </div>
 
         <!-- Grid controls -->
@@ -85,9 +92,7 @@
 
           <p class="visually-hidden" id="grid-status" aria-live="polite"></p>
         </section>
-
       </section>
     </main>
-
   </body>
 </html>
