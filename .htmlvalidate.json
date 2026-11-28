@@ -1,0 +1,18 @@
+{
+  "extends": ["html-validate:recommended"],
+  "elements": ["html5"],
+  "rules": {
+    "doctype-style": "error",
+    "attr-quotes": "error",
+    "no-dup-id": "error",
+    "void-style": [
+      "error",
+      {
+        "style": "selfclose"
+      }
+    ],
+    "wcag/h32": "error",
+    "wcag/h36": "error",
+    "wcag/h37": "error"
+  }
+}
