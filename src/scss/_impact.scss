@@ -1,1 +1,52 @@
 // Impact component styles.
+
+@use 'variables' as *;
+
+.impact-panel {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: $spacing-md;
+  min-height: 220px;
+  background: $color-primary-light;
+  text-align: center;
+}
+
+.impact-panel h2 {
+  margin: 0;
+}
+
+.impact-content {
+  display: grid;
+  width: 100px;
+  height: 100px;
+  place-items: center;
+  border: 3px solid $color-impact;
+  border-radius: 50%;
+  background: $color-surface;
+}
+
+.impact-indicator {
+  color: $color-impact;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.grid-controls__group button {
+  padding: $spacing-xs $spacing-sm;
+  border: 1px solid $color-primary;
+  border-radius: $border-radius;
+  background: $color-primary;
+  color: $color-surface;
+  cursor: pointer;
+}
+
+.grid-controls__group button:hover {
+  background: #1d4ed8;
+}
+
+.grid-controls__group button:focus-visible {
+  outline: 3px solid $color-impact;
+  outline-offset: 3px;
+}

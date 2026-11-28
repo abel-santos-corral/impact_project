@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Responsive Impact component demonstration using CSS Grid."
+    />
+    <title>Impact Component</title>
+    <link rel="stylesheet" href="dist/css/main.css" />
+    <script src="src/js/impact.js" defer></script>
+  </head>
+
+  <body>
+    <header class="page-header">
+      <h1>Impact Component</h1>
+      <p>Responsive component demonstration</p>
+    </header>
+
+    <main class="page-main">
+      <section class="impact-demo" aria-label="Impact demonstration">
+
+        <div class="impact-layout">
+
+          <!-- Left grid -->
+          <section class="grid-panel grid-panel--left" aria-labelledby="left-heading">
+            <h2 id="left-heading">Left Grid</h2>
+
+            <ul class="grid-items" id="left-grid">
+              <li class="grid-item">Left 1</li>
+              <li class="grid-item">Left 2</li>
+              <li class="grid-item">Left 3</li>
+              <li class="grid-item">Left 4</li>
+            </ul>
+          </section>
+
+          <!-- Central Impact component -->
+          <section class="impact-panel" aria-labelledby="impact-heading">
+            <h2 id="impact-heading">Impact</h2>
+
+            <div class="impact-content">
+              <span class="impact-indicator" aria-hidden="true">↔</span>
+            </div>
+          </section>
+
+          <!-- Right grid -->
+          <section class="grid-panel grid-panel--right" aria-labelledby="right-heading">
+            <h2 id="right-heading">Right Grid</h2>
+
+            <ul class="grid-items" id="right-grid">
+              <li class="grid-item">Right 1</li>
+              <li class="grid-item">Right 2</li>
+              <li class="grid-item">Right 3</li>
+              <li class="grid-item">Right 4</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Grid controls -->
+        <section class="grid-controls" aria-labelledby="controls-heading">
+          <h2 id="controls-heading">Grid Controls</h2>
+
+          <div class="grid-controls__group">
+            <h3>Left Grid</h3>
+            <button type="button" data-grid="left" data-action="add">
+              Add element
+            </button>
+            <button type="button" data-grid="left" data-action="remove">
+              Remove element
+            </button>
+          </div>
+
+          <div class="grid-controls__group">
+            <h3>Right Grid</h3>
+            <button type="button" data-grid="right" data-action="add">
+              Add element
+            </button>
+            <button type="button" data-grid="right" data-action="remove">
+              Remove element
+            </button>
+          </div>
+
+          <p class="visually-hidden" id="grid-status" aria-live="polite"></p>
+        </section>
+
+      </section>
+    </main>
+
+  </body>
+</html>

@@ -1,1 +1,150 @@
 // Page layout and responsive grid styles.
+
+@use 'variables' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: $color-background;
+    color: $color-text;
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    font-weight: $font-weight-normal;
+    line-height: 1.5;
+}
+
+button {
+  font: inherit;
+}
+
+.page-header,
+.page-main {
+  width: min(100% - 2rem, 1440px);
+  margin-inline: auto;
+}
+
+.page-header {
+    padding-block: $spacing-lg;
+    color: $color-text;
+    text-align: center;
+}
+  
+.page-header h1 {
+    font-size: $font-size-heading;
+    font-weight: $font-weight-bold;
+}
+
+.page-main {
+  padding-bottom: $spacing-xl;
+}
+
+.impact-demo {
+  display: grid;
+  gap: $spacing-xl;
+}
+
+.impact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+}
+
+.grid-panel,
+.impact-panel {
+  min-width: 0;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+}
+
+.grid-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grid-panel--left .grid-items {
+    grid-template-columns: 1fr;
+}
+
+.grid-item {
+  display: grid;
+  min-height: 100px;
+  place-items: center;
+  padding: $spacing-sm;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  background: $color-primary-light;
+  text-align: center;
+}
+
+.grid-controls {
+  display: grid;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  background: $color-surface;
+}
+
+.grid-controls__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (min-width: $breakpoint-tablet) {
+    .impact-layout {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'left'
+        'impact'
+        'right';
+    }
+  
+    .grid-panel--left {
+      grid-area: left;
+    }
+  
+    .impact-panel {
+      grid-area: impact;
+    }
+  
+    .grid-panel--right {
+      grid-area: right;
+    }
+  
+    .grid-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .impact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr) minmax(0, 1fr);
+    grid-template-areas: 'left impact right';
+    gap: $spacing-lg;
+  }
+
+  .grid-items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
